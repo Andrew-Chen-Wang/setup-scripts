@@ -10,6 +10,33 @@ brew "getsentry/xcodebuildmcp/xcodebuildmcp"
 brew "mise"
 ```
 
+Set up mise in the user's shell. You should likely modify (and ask the user for approval)
+to append to `~/.zshrc`. But first detect whether the user already has mise; if they do,
+assume they already have it set up.
+
+Add `mise.toml`:
+
+```toml
+[tools]
+lefthook = "2.1.9"
+"npm:mobilecli" = { version = "latest", allow_builds = ["mobilecli"] }
+pnpm = "latest"
+node = "24.14.0"
+
+[settings.npm]
+package_manager = "pnpm"
+
+[env]
+NPM_CONFIG_FUND = "false"
+```
+
+Then run:
+
+```shell
+mise trust
+mise install
+```
+
 ## AI Setup
 
 Let's add an `.mcp.json` file:
@@ -87,8 +114,8 @@ Create a memory and remember this: after finishing a task, you should run the fo
 
 ## Code Architecture
 
-Use MVVM; you can avoid view models for static views (MV). Use @Observable framework and
-async/await (e.g. for network calls).
+Use MVVM for complex apps like heavy business logic. For the most part, you can avoid view models
+for most views (MV). Use @Observable framework and async/await (e.g. for network calls).
 
 Make CLAUDE.md and AGENTS.md files. In CLAUDE.md, write `@AGENTS.md`. Mention:
 - Formatting
@@ -99,3 +126,18 @@ Make CLAUDE.md and AGENTS.md files. In CLAUDE.md, write `@AGENTS.md`. Mention:
 Symlink .claude/skills to .agents/skills.
 
 Tell the user to run `/reload-plugins` to reload MCP servers.
+
+---
+
+Ask the user if they have an accompanying website; if they do:
+
+Remember this: when implementing the app, use Claude in Chrome to check what the website looks
+like. Then, use the XcodeBuildMCP/mobile-mcp to navigate on the iOS device. Prefer XcodeBuildMCP
+
+In our repository .claude settings file, we should add a hook: https://code.claude.com/docs/en/hooks-guide PostToolUse "Edit|Write|Update" for any of these, make sure Claude Code           
+"command": "echo 'Reminder: always test with XcodeBuildMCP and claude in chrome to make sure the website and app look the same when the full feature is complete so you don't have to do it  
+for every write to a file. Navigate, interact and screenshot for comparison
+
+Also, add it for TaskCompleted.
+
+Also, on TaskCompleted you should also Remind claude to auto compact if a full feature is complete and tested with navigation, interactivity, and screenshotted.
