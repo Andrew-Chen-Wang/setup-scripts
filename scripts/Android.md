@@ -106,7 +106,10 @@ Ask the user if they have an accompanying website; if they do:
 
 Remember this: when implementing the app, use Claude in Chrome to check what the website looks
 like. Then, use the gradle mcp to build and mobile-mcp/mobilecli to navigate on the Android device.
-If they have an OpenAPI spec, then use https://github.com/fabrikt-io/fabrikt, ktor client, and KotlinX serialization.
+If they have an OpenAPI spec, then use ktor client and KotlinX serialization, and handwrite the models
+and API class operations. Check if https://github.com/fabrikt-io/fabrikt uses a parser that supports 3.1.
+As of August 2026, they still use an outdated 3.0 parser. If they use a new parser, let the user know.
+Otherwise, handwrite the API.
 
 In our repository .claude settings file, we should add a hook: https://code.claude.com/docs/en/hooks-guide PostToolUse "Edit|Write|Update" for any of these, make sure Claude Code
 "command": "echo 'Reminder: always test with mobile-mcp and claude in chrome to make sure the website and app look the same when the full feature is complete so you don't have to do it
