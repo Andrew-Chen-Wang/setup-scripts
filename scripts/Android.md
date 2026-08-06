@@ -97,6 +97,11 @@ Tell the user to run `/reload-plugins` to reload MCP servers.
 
 ---
 
+With lefthook (via mise.toml config), add https://github.com/ktlint/ktlint for linting
+and formatting in pre-commit. Only run checks in pre-commit, don't auto-fix.
+
+---
+
 Ask the user if they have an accompanying website; if they do:
 
 Remember this: when implementing the app, use Claude in Chrome to check what the website looks
